@@ -120,6 +120,7 @@ const Properties = () => {
   const safeCurrentPage = Math.min(currentPage, totalPages)
   const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE
   const paginatedProperties = visibleProperties.slice(startIndex, startIndex + ITEMS_PER_PAGE)
+  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
 
   return (
       <div className="bg-gray-100 min-h-screen w-full  flex flex-col justify-center  items-center p-4 lg:p-1">
@@ -302,7 +303,7 @@ const Properties = () => {
         
     <div className="flex justify-between items-center mb-2 p-4">
        <p className="text-sm md:text-lg">
-         Showing {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, visibleProperties.length)} of {visibleProperties.length}
+         Showing {visibleProperties.length} of {PropertyData.length} properties
        </p>
 
     <div className="flex items-center gap-2">
@@ -342,7 +343,7 @@ const Properties = () => {
             })}
           </div>
 
-          <div className="flex justify-between items-center  p-4">
+          <div className="flex justify-center items-center gap-3 p-4">
             <button
               type="button"
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
@@ -353,7 +354,19 @@ const Properties = () => {
             </button>
 
             <span className="text-sm md:text-base flex items-center gap-1">
-              <div className="border px-2 rounded-sm hover:bg-[#1a3d2e]"> {safeCurrentPage} </div> <div className="border px-2 rounded-sm hover:bg-[#1a3d2e]">{totalPages}</div>
+              {pageNumbers.map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => setCurrentPage(page)}
+                  aria-current={page === safeCurrentPage ? "page" : undefined}
+                  className={`border px-2 rounded-sm hover:bg-[#1a3d2e] cursor-pointer ${
+                    page === safeCurrentPage ? "bg-[#1A3C34] text-white" : ""
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
             </span>
 
             <button
