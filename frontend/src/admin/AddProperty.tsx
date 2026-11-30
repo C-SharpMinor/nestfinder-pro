@@ -11,9 +11,12 @@ interface PropertyImage {
   preview: string;
 }
 
-const amenities = ["Security", "Garden", "Water", "Electricity", "Gym", "Pool"];
+
 
 const AddProperty = () => {
+
+  // All the the useState used for the AddProperty
+
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
@@ -25,15 +28,16 @@ const AddProperty = () => {
   const [bedroom, setBedroom] = useState("");
   const [bathrooms, setBathrooms] = useState("");
   const [size, setSize] = useState("");
-
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-
   const [images, setImages] = useState<PropertyImage[]>([]);
 
+  // use ref
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const roomOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+
+  // for image validation
   const addImages = (files: FileList) => {
     const selectedImages = Array.from(files).map((file) => ({
       id: crypto.randomUUID(),
@@ -54,15 +58,7 @@ const AddProperty = () => {
     e.target.value = "";
   };
 
-  // amenities validation
 
-  const handleAmenityChange = (amenity: string) => {
-    setSelectedAmenities((prev) =>
-      prev.includes(amenity)
-        ? prev.filter((item) => item !== amenity)
-        : [...prev, amenity],
-    );
-  };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -74,6 +70,18 @@ const AddProperty = () => {
     const files = e.dataTransfer.files;
 
     addImages(files);
+  };
+
+
+    // amenities validation
+  const amenities = ["Security", "Garden", "Water", "Electricity", "Gym", "Pool"];
+
+  const handleAmenityChange = (amenity: string) => {
+    setSelectedAmenities((prev) =>
+      prev.includes(amenity)
+        ? prev.filter((item) => item !== amenity)
+        : [...prev, amenity],
+    );
   };
 
   return (
