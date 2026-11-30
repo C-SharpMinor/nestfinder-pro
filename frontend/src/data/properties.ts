@@ -1,5 +1,5 @@
 import type { Testimonial } from "../types/featured";
-import type{Property} from "../types/property"
+// import type{Property} from "../types/property"
 
 export const testimonials: Testimonial[] = [
   {
