@@ -13,6 +13,7 @@ import Status from "../assets/images/Vector (4).png"
 import Naira from "../assets/images/Naira.png"
 import Square from "../assets/images/SquaresFour.png"
 
+// Pagination: List of item per page
 const ITEMS_PER_PAGE = 12
 
 const Properties = () => {
@@ -34,7 +35,7 @@ const Properties = () => {
     maxPrice:"",
   })
 
-  // Apply button
+  // BUTTON 
   const handleFilter =()=>{
    setAppliedFilter({
     location:selectedLocation,
@@ -51,6 +52,7 @@ const Properties = () => {
   //   p.location.toLowerCase().includes(selectedLocation)
   // })
 
+  // Using an if statement for Price Error response
   let priceError=""
 
   if (((minPrice !== "" && 
@@ -342,6 +344,13 @@ const Properties = () => {
                 property={i}/>
             })}
           </div>
+
+          
+  {/* const totalPages = Math.max(1, Math.ceil(visibleProperties.length / ITEMS_PER_PAGE))
+  const safeCurrentPage = Math.min(currentPage, totalPages)
+  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE
+  const paginatedProperties = visibleProperties.slice(startIndex, startIndex + ITEMS_PER_PAGE)
+  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1) */}
 
           <div className="flex justify-center items-center gap-3 p-4">
             <button

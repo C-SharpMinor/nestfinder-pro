@@ -8,11 +8,11 @@ export default function Navbar() {
   const links = ['Home', 'About', 'Contact', 'Properties'];
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
+    <nav className="bg-white shadow-sm sticky top-0 z-[1001]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <img src="/images/Logo.jpg" alt="NestFinder Pro" className="h-7 w-7 object-contain" />
             <span
               style={{
@@ -26,7 +26,7 @@ export default function Navbar() {
             >
               NestFinder Pro
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-8">
