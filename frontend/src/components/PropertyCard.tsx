@@ -1,5 +1,5 @@
 import { FaMapMarkerAlt, FaBed, FaBath, FaRulerCombined } from 'react-icons/fa';
-import { useState } from 'react';
+// import { useState } from 'react';
 import type { Property } from '../types/property';
 import {Link} from 'react-router'
 
@@ -9,7 +9,7 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property }: PropertyCardProps) {
-  const [wishlisted, setWishlisted] = useState(false);
+  // const [wishlisted, setWishlisted] = useState(false);
 
   return (
     <div 
