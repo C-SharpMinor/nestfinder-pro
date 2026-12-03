@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from "react-router";
 import "./App.css";
 
+
 // Admin imports
 import AdminLayout from "./layouts/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
@@ -18,9 +19,15 @@ import PropertyDetails from "./pages/PropertyDetails";
 import Home from "./pages/Home";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { useEffect } from "react";
 
 function App() {
   const location = useLocation();
+  const {pathname}= useLocation()
+
+useEffect(()=>{
+window.scrollTo({top: 0, left: 0, behavior: "instant"})
+}, [pathname])
 
   const hideLayout =
     [

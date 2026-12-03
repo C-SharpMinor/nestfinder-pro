@@ -118,6 +118,26 @@ const Properties = () => {
     visibleProperties=[]
   }
 
+//Filter Reset for Not Found Page
+const handleReset = () => {
+  setSelectedLocation("")
+  setSelectedType("")
+  setSelectedBedroom("")
+  setSelectedStatus("")
+  setMinPrice("")
+  setMaxPrice("")
+  setSortBy("")
+  setAppliedFilter({
+    location: "",
+    type: "",
+    bedroom: "",
+    status: "",
+    minPrice: "",
+    maxPrice: "",
+  })
+  setCurrentPage(1)
+}
+
   const totalPages = Math.max(1, Math.ceil(visibleProperties.length / ITEMS_PER_PAGE))
   const safeCurrentPage = Math.min(currentPage, totalPages)
   const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE
@@ -333,7 +353,7 @@ const Properties = () => {
       </div>
      
     ):paginatedProperties.length === 0 ? (
-        <NotFound/>
+        <NotFound onReset={handleReset}/>
 
     ):(
         <>

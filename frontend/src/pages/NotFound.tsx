@@ -9,15 +9,15 @@ interface NotFoundProps {
 
 const NotFound = ({ onReset }: NotFoundProps) => {
 	return (
-		<div className="flex flex-col items-center justify-center min-h-screen">
+		<div className="mb-4 max-w-xl mx-auto text-center flex flex-col items-center min-h-screen">
 			<img src={notFound} />
 			<div className="flex gap-2 items-center">
 				<img src={exclamation} className="" />
-				<p className="text-red-500 font-manrope text-2xl">
+				<p className="text-red-500 font-manrope text-lg">
 					We couldn't find any properties matching your search criteria
 				</p>
 			</div>
-			<p className="text-[#5C5B5B] font-inter text-lg mt-2.5">
+			<p className="text-[#5C5B5B] font-inter text-xs mt-2.5">
 				Try adjusting your filters
 			</p>
 
