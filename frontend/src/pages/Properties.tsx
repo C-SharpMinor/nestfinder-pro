@@ -296,7 +296,7 @@ const Properties = () => {
 
       </div>
       <div className="lg:col-span-1 flex flex-col justify-end">
-        <button type="button" onClick={handleFilter} className="w-full h-9 bg-[#1A3C34] hover:bg-[#1a3d2e] hover:cursor-pointer px-3 py-1 rounded-lg">Apply</button>
+        <button type="button" onClick={handleFilter} className="w-full h-9 bg-[#1A3C34] hover:bg-[#1a3d2e] text-white hover:cursor-pointer px-3 py-1 rounded-lg">Apply</button>
       </div>
      </section> 
 
@@ -346,16 +346,34 @@ const Properties = () => {
           </div>
 
           
-  {/* const totalPages = Math.max(1, Math.ceil(visibleProperties.length / ITEMS_PER_PAGE))
+
+
+          <div className="flex justify-center items-center gap-3 p-4">
+          {/* <button
+        type="button"
+        onClick={() => setCurrentPage(Math.max(safeCurrentPage - 1, 1))}
+        disabled={safeCurrentPage === 1}
+        >
+        Previous
+        </button>
+
+        <button
+        type="button"
+        onClick={() => setCurrentPage(Math.min(safeCurrentPage + 1, totalPages))}
+        disabled={safeCurrentPage === totalPages}
+        >
+        Next
+        </button> */}
+
+
+          {/* const totalPages = Math.max(1, Math.ceil(visibleProperties.length / ITEMS_PER_PAGE))
   const safeCurrentPage = Math.min(currentPage, totalPages)
   const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE
   const paginatedProperties = visibleProperties.slice(startIndex, startIndex + ITEMS_PER_PAGE)
   const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1) */}
-
-          <div className="flex justify-center items-center gap-3 p-4">
             <button
               type="button"
-              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+              onClick={() => setCurrentPage(Math.max(safeCurrentPage - 1, 1))}
               disabled={safeCurrentPage === 1}
               className="px-4 py-2 rounded-lg border bg-white text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 cursor-pointer"
             >
@@ -380,7 +398,7 @@ const Properties = () => {
 
             <button
               type="button"
-              onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+              onClick={() => setCurrentPage(Math.min(safeCurrentPage + 1, totalPages))}
               disabled={safeCurrentPage === totalPages}
               className="px-4 py-2 rounded-lg border bg-[#1A3C34] text-white text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#1a3d2e] cursor-pointer"
             >
